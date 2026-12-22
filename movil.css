@@ -30,6 +30,12 @@ input, textarea, select { font-size: 16px !important; } /* evita que el móvil h
 
   /* El panel de la izquierda (mini calendario + asistente) se abre a pantalla completa con 💬 */
   .cuerpo { flex-direction: column; }
+  /* Solo se desliza la agenda por dentro; la página entera se queda quieta */
+  html, body { position: fixed; inset: 0; width: 100%; overflow: hidden; overscroll-behavior: none; }
+  .pantalla { height: 100%; }
+  .zona { min-height: 0; }
+  .desplazar { min-height: 0; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+  .resumen, .modal, .chat-mensajes { overscroll-behavior: contain; }
   .lateral { display: none; }
   body.ver-chat .lateral {
     display: flex; position: fixed; inset: 0; z-index: 45; width: auto; padding: 10px;
