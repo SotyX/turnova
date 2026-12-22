@@ -260,13 +260,16 @@ h3 { margin: 0 0 10px; font-size: 1.05em; }
 .selector button.activo { background: var(--blanco); color: var(--principal-oscuro); font-weight: 600; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
 
 /* Ventana estrecha: todo sigue en una fila */
-@media (max-width: 1220px) {
+.corto { display: none; }
+@media (max-width: 1300px) {
   .barra { gap: 10px; padding: 10px 12px; }
   .texto-boton { display: none; }
   .titulo-periodo { min-width: 130px; }
   .selector button { padding: 6px 9px; }
 }
-@media (max-width: 1080px) {
+@media (max-width: 1160px) {
+  .largo { display: none; }
+  .corto { display: inline; }
   .nombre-negocio { display: none; }
   .barra { gap: 6px; }
   .barra .btn { padding: 8px 10px; }
