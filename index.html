@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' https://danipruebascloude.app.n8n.cloud">
+  <title>Turnova</title>
+  <link rel="stylesheet" href="estilos.css?v=9247ddb01f">
+  <link rel="stylesheet" href="movil.css?v=9247ddb01f">
+  <link rel="stylesheet" href="web.css?v=9247ddb01f">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icono-180.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Turnova">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+</head>
+<body>
+
+  <!-- Pantalla de entrada -->
+  <section id="pantalla-entrar" class="pantalla">
+    <div class="tarjeta-entrar">
+      <div class="logo-entrar" id="logo-entrar"><img src="turnova.png" alt="Turnova"></div>
+      <h1 class="marca-turnova">TURNOVA</h1>
+      <p class="suave" style="margin:0">Tu agenda</p>
+      <p class="suave">Escribe la clave que te hemos dado para entrar.</p>
+      <input id="clave" type="password" placeholder="SAPH-XXXXX-XXXXX-…" autocomplete="off" spellcheck="false">
+      <label class="check"><input id="recordar" type="checkbox" checked> Recordar en este ordenador</label>
+      <button id="btn-entrar" class="btn principal grande">Entrar</button>
+      <p id="error-entrar" class="error"></p>
+    </div>
+  </section>
+
+  <!-- Programa -->
+  <section id="pantalla-agenda" class="pantalla oculto">
+    <header class="barra">
+      <div class="marca">
+        <img id="logo" class="logo oculto" alt="">
+        <div id="logo-letra" class="logo-letra">S</div>
+        <div id="nombre-negocio" class="nombre-negocio">Turnova</div>
+      </div>
+      <div class="navegar">
+        <button class="btn" id="btn-hoy">Hoy</button>
+        <button class="btn icono" id="btn-atras" title="Anterior">‹</button>
+        <div id="titulo-periodo" class="titulo-periodo"></div>
+        <button class="btn icono" id="btn-adelante" title="Siguiente">›</button>
+      </div>
+      <div class="selector" id="selector-vista">
+        <button data-vista="dia">Día</button>
+        <button data-vista="semana">Semana</button>
+        <button data-vista="mes">Mes</button>
+      </div>
+      <div class="acciones">
+        <div class="selector" id="selector-modo">
+          <button data-modo="completa">Calendario</button>
+          <button data-modo="resumen">Resumen</button>
+        </div>
+        <button class="btn principal" id="btn-nueva">+ Nueva cita</button>
+        <button class="btn" id="btn-bloquear" title="Bloquear horas o cerrar días">🔒 <span class="texto-boton">Bloquear</span></button>
+        <button class="btn icono" id="btn-recargar" title="Actualizar">⟳</button>
+        <button class="btn icono" id="btn-ajustes" title="Personalizar">⚙</button>
+      </div>
+    </header>
+
+    <main class="cuerpo">
+      <aside id="lateral" class="lateral">
+        <div class="caja">
+          <div class="mini-cabecera">
+            <button class="btn icono pequeno" id="mini-atras">‹</button>
+            <span id="mini-titulo"></span>
+            <button class="btn icono pequeno" id="mini-adelante">›</button>
+          </div>
+          <div id="mini-mes" class="mini-mes"></div>
+        </div>
+        <div id="chat" class="caja chat">
+          <div class="chat-cabecera"><span class="punto-vivo"></span><b>Asistente</b></div>
+          <div id="chat-mensajes" class="chat-mensajes">
+            <div class="burbuja bot">Hola, María José 😊 Pídeme lo que quieras: «¿qué tengo mañana?», «apunta a Ana el jueves a las 17:00 para axilas», «cierra el 24 por la tarde»…</div>
+          </div>
+          <div class="chat-escribir">
+            <textarea id="chat-texto" rows="2" placeholder="Escribe aquí…"></textarea>
+            <button class="btn principal" id="chat-enviar">Enviar</button>
+          </div>
+        </div>
+      </aside>
+
+      <div id="zona" class="zona">
+        <div id="calendario" class="calendario"></div>
+        <div id="resumen" class="resumen oculto"></div>
+      </div>
+    </main>
+    <div id="cargando" class="cargando oculto">Cargando…</div>
+  </section>
+
+  <!-- Ventanas -->
+  <div id="fondo-modal" class="fondo-modal oculto">
+    <div id="modal" class="modal"></div>
+  </div>
+  <div id="aviso" class="aviso oculto"></div>
+
+  <script src="movil.js?v=9247ddb01f"></script>
+  <script src="app.js?v=9247ddb01f"></script>
+  <script src="web.js?v=9247ddb01f"></script>
+</body>
+</html>

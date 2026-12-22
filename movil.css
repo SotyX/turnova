@@ -1,0 +1,64 @@
+/* Turnova en el móvil: ajustes para pantalla estrecha. Se carga después de estilos.css. */
+html, body { height: 100%; }
+body { -webkit-tap-highlight-color: transparent; }
+.pantalla { height: 100dvh; }
+input, textarea, select { font-size: 16px !important; } /* evita que el móvil haga zoom al escribir */
+#btn-chat-movil { display: none; }
+
+@media (max-width: 820px) {
+  :root { --letra: 14px; }
+  .tarjeta-entrar { width: 92vw; padding: 28px 20px; }
+
+  /* Barra de arriba en dos filas */
+  .barra { flex-wrap: wrap; white-space: normal; gap: 6px; padding: 8px; padding-top: max(8px, env(safe-area-inset-top)); }
+  .marca { display: none; }
+  .navegar { order: 1; flex: 1 1 100%; justify-content: space-between; }
+  .titulo-periodo { flex: 1; min-width: 0; font-size: 1em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #selector-vista { order: 2; }
+  .acciones { order: 3; flex: 1 1 100%; margin-left: 0; gap: 6px; flex-wrap: nowrap; justify-content: space-between; }
+  #btn-nueva { padding: 8px 12px; }
+  .barra .btn { padding: 8px 10px; }
+  .barra .btn.icono { width: 36px; }
+  .selector button { padding: 6px 8px; }
+  .texto-boton { display: none; }
+
+  /* El panel de la izquierda (mini calendario + asistente) se abre a pantalla completa con 💬 */
+  .cuerpo { flex-direction: column; }
+  .lateral { display: none; }
+  body.ver-chat .lateral {
+    display: flex; position: fixed; inset: 0; z-index: 45; width: auto; padding: 10px;
+    padding-top: max(10px, env(safe-area-inset-top)); padding-bottom: max(10px, env(safe-area-inset-bottom));
+  }
+  body.ver-chat .lateral > .chat { min-height: 0; }
+  .cerrar-chat { margin-left: auto; padding: 4px 10px; }
+  #btn-chat-movil {
+    display: block; position: fixed; right: 16px; bottom: max(16px, env(safe-area-inset-bottom)); z-index: 30;
+    width: 56px; height: 56px; border-radius: 50%; font-size: 24px; padding: 0; box-shadow: 0 8px 24px rgba(184, 69, 122, .35);
+  }
+  body.ver-chat #btn-chat-movil { display: none; }
+
+  /* Calendario */
+  .calendario { margin: 6px; border-radius: 12px; }
+  .mes .celda { min-height: 0; padding: 3px; }
+  .mes .cab { padding: 4px 0; font-size: .75em; }
+  .pastilla { font-size: .65em; padding: 1px 3px; }
+  .mes .celda.hoy .num { width: 22px; height: 22px; line-height: 22px; }
+
+  /* Resumen */
+  .resumen { padding: 12px; }
+  .saludo { font-size: 1.5em; }
+  .resumen .fila-cifras { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .resumen .dos { grid-template-columns: 1fr; }
+
+  /* Ventanas */
+  .modal { width: 96vw; padding: 18px 14px; max-height: 92dvh; }
+  .fila { flex-wrap: wrap; }
+  .fila > .campo { min-width: 40%; }
+  .aviso { max-width: 92vw; bottom: 84px; }
+  .cargando { top: auto; bottom: 84px; right: 12px; }
+}
+
+/* Aviso de versión nueva */
+#aviso-version { position: fixed; left: 10px; right: 10px; bottom: max(84px, env(safe-area-inset-bottom)); z-index: 60; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 12px 14px; border-radius: 14px; background: #fff; border: 1px solid var(--linea); box-shadow: 0 8px 28px rgba(0, 0, 0, .18); }
+#aviso-version span { flex: 1 1 100%; }
+#aviso-version a { text-decoration: none; }
