@@ -11,7 +11,7 @@
   /* Fijos */
   --hoja: #fcfaf4; --blanco: #fffefb; --suave: #66706a; --linea: #e4e3d8; --cerrado: #f2f1e9; --peligro: #b93a3a; --ok: #2f7a55;
   --t-laser: #e8558f; --t-facial: #7d5bd0; --t-masaje: #c4683c; --t-revision: #d08a12;
-  --ancho-horas: 54px; --estrecha: "Sofia Estrecha", "Arial Narrow", sans-serif;
+  --ancho-horas: 54px; --ancho-segunda: clamp(104px, 20%, 210px); --estrecha: "Sofia Estrecha", "Arial Narrow", sans-serif;
 }
 
 * { box-sizing: border-box; }
@@ -297,3 +297,9 @@ body.ver-chat .chat-mensajes { display: flex; flex: 1; min-height: 0; overflow-y
 .cab-ficha { position: sticky; top: -24px; z-index: 2; display: flex; align-items: center; gap: 8px; margin: -24px -26px 6px; padding: 16px 26px 10px 14px; background: var(--hoja); } .modal .cab-ficha h2 { margin: 0; min-width: 0; overflow-wrap: anywhere; }
 .cerrar-x { flex: 0 0 44px; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; } .cerrar-x:hover { background: var(--principal-suave); } .cerrar-x .ico { width: 24px; height: 24px; }
 .datos { display: block; } .dato { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 12px; padding: 5px 0; }
+/* 1.1.4: el día. Cabina ancha y la segunda agenda estrecha; las citas que se pisan, una encima de otra con un filo que las separa. */
+.evento.encima { box-shadow: 0 0 0 2px var(--hoja); } .evento.encima:hover { box-shadow: 0 0 0 2px var(--t); }
+.estrecha .evento { padding-right: 5px; } .estrecha .evento b, .estrecha .evento.corto b { padding-right: 0; } .estrecha .evento .h { display: none; } .estrecha .evento:not(.corto):not(.medio) b { white-space: normal; overflow-wrap: anywhere; } .estrecha .evento.corto .que { display: none; }
+.estrecha .hueco { padding: 0 6px; justify-content: center; text-align: center; } .estrecha .hueco span { white-space: normal; line-height: 1.2; } .estrecha .hueco button { display: none; } .estrecha .hueco i { display: inline-block; white-space: nowrap; } .estrecha .hueco i:first-child { margin-right: .3em; } .estrecha .hueco.bajo i:first-child { display: none; }
+/* Dos citas a la misma hora, una al lado de otra: el nombre pasa a dos líneas antes que cortarse */
+.rejilla:not(.semana) .evento.a-medias:not(.corto):not(.medio) b { white-space: normal; overflow-wrap: anywhere; } .rejilla:not(.semana) .evento.a-medias.corto .que { display: none; } .rejilla:not(.semana) .evento.a-medias.corto b { flex: 1 1 0; }

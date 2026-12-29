@@ -5,7 +5,7 @@ input, textarea, select { font-size: 16px !important; } /* evita que el móvil h
 #btn-chat-movil { display: none; }
 
 @media (max-width: 820px) {
-  :root { --ancho-horas: 44px; --barra-abajo: calc(58px + env(safe-area-inset-bottom)); }
+  :root { --ancho-horas: 44px; --ancho-segunda: 92px; --barra-abajo: calc(58px + env(safe-area-inset-bottom)); }
   /* Solo se desliza la agenda por dentro; la página entera se queda quieta */
   html, body { position: fixed; inset: 0; width: 100%; overflow: hidden; overscroll-behavior: none; }
   .pantalla { height: 100%; }
@@ -111,3 +111,6 @@ input, textarea, select { font-size: 16px !important; } /* evita que el móvil h
   .modal input:not([type=checkbox]):not([type=color]), .modal select { height: 46px; min-width: 0; max-width: 100%; margin: 0; line-height: 1.2; }
   .modal input[type=date], .modal input[type=time] { -webkit-appearance: none; appearance: none; display: block; text-align: left; } .modal input::-webkit-date-and-time-value { text-align: left; margin: 0; min-height: 1.2em; }
 }
+/* 1.1.4: en el móvil el nombre puede ocupar dos líneas si la cita tiene sitio; la segunda agenda, letra algo menor */
+@media (max-width: 820px) { .rejilla:not(.semana) .evento:not(.corto):not(.medio) b { white-space: normal; overflow-wrap: anywhere; } .estrecha .evento { padding-left: 6px; } .estrecha .evento .ti { display: none; } .estrecha .evento b, .estrecha .evento .que, .estrecha .hueco { font-size: .84em; } .cab-columnas .agenda + .agenda b { font-size: .86em; } }
+@media (max-width: 820px) { .rejilla:not(.semana) .evento.a-medias.corto, .rejilla:not(.semana) .evento.a-medias.medio { padding-left: 8px; } .rejilla:not(.semana) .evento.a-medias.corto .ti, .rejilla:not(.semana) .evento.a-medias.medio .ti { display: none; } .rejilla:not(.semana) .evento.a-medias.corto:not(.minimo) b, .rejilla:not(.semana) .evento.a-medias.medio b { white-space: normal; overflow-wrap: anywhere; line-height: 1.08; } }
