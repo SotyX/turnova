@@ -1,3 +1,9 @@
 /* iPhone: el contenido no se mete debajo de la barra de la hora ni de la raya de abajo */
 body { overscroll-behavior: none; }
 @media (max-width: 820px) { .modal { max-height: calc(92dvh - env(safe-area-inset-top)); } }
+
+/* iPhone: el texto de fecha y hora, centrado en su caja y a la misma altura y margen que las listas */
+@media (max-width: 820px) {
+  .modal input[type=date], .modal input[type=time] { display: flex; align-items: center; padding: 0 11px; }
+  .modal input::-webkit-date-and-time-value { flex: 1; margin: 0; padding: 0; height: 44px; min-height: 44px; line-height: 44px; text-align: left; }
+}
