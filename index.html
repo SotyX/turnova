@@ -4,15 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' https://v2202612493949590170.ultrasrv.de">
-  <title>Turnova</title>
-  <link rel="stylesheet" href="estilos.css?v=a30c5e93a2">
-  <link rel="stylesheet" href="movil.css?v=a30c5e93a2">
-  <link rel="stylesheet" href="web.css?v=a30c5e93a2">
+  <title>damecita</title>
+  <link rel="stylesheet" href="estilos.css?v=005899ad8a">
+  <link rel="stylesheet" href="movil.css?v=005899ad8a">
+  <link rel="stylesheet" href="web.css?v=005899ad8a">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icono-180.png">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="Turnova">
+  <meta name="apple-mobile-web-app-title" content="damecita">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="no-referrer">
@@ -21,76 +21,72 @@
 
   <!-- Pantalla de entrada -->
   <section id="pantalla-entrar" class="pantalla">
-    <div class="tarjeta-entrar">
-      <div class="logo-entrar" id="logo-entrar"><img src="turnova.png" alt="Turnova"></div>
-      <h1 class="marca-turnova">TURNOVA</h1>
-      <p class="suave" style="margin:0">Tu agenda</p>
-      <p class="suave">Escribe la clave que te hemos dado para entrar.</p>
+    <div class="entrar-marca">
+      <p class="marca"><img src="damecita-linea.svg" alt=""><span>dame<b>cita</b></span></p>
+      <p class="lema">Tu día,<br>de un vistazo.</p>
+    </div>
+    <div class="entrar-clave">
+      <div class="logo-entrar" id="logo-entrar"></div>
+      <h1>Entra en tu agenda</h1>
+      <label for="clave">Tu clave</label>
       <input id="clave" type="password" placeholder="SAPH-XXXXX-XXXXX-…" autocomplete="off" spellcheck="false">
-      <label class="check"><input id="recordar" type="checkbox" checked> Recordar en este ordenador</label>
-      <button id="btn-entrar" class="btn principal grande">Entrar</button>
       <p id="error-entrar" class="error"></p>
+      <button id="btn-entrar" class="btn principal grande">Entrar</button>
+      <label class="check"><input id="recordar" type="checkbox" checked> Recordar en este móvil</label>
     </div>
   </section>
 
   <!-- Programa -->
   <section id="pantalla-agenda" class="pantalla oculto">
-    <header class="barra">
-      <div class="marca">
-        <img id="logo" class="logo oculto" alt="">
-        <div id="logo-letra" class="logo-letra">S</div>
-        <div id="nombre-negocio" class="nombre-negocio">Turnova</div>
-      </div>
-      <div class="navegar">
-        <button class="btn" id="btn-hoy">Hoy</button>
-        <button class="btn icono" id="btn-atras" title="Anterior">‹</button>
-        <div id="titulo-periodo" class="titulo-periodo"></div>
-        <button class="btn icono" id="btn-adelante" title="Siguiente">›</button>
-      </div>
-      <div class="selector" id="selector-vista">
-        <button data-vista="dia">Día</button>
-        <button data-vista="semana">Semana</button>
-        <button data-vista="mes">Mes</button>
-      </div>
-      <div class="acciones">
-        <div class="selector" id="selector-modo">
-          <button data-modo="completa">Calendario</button>
-          <button data-modo="resumen">Resumen</button>
+    <!-- Panel de color: lo que pasa ahora y el asistente -->
+    <aside id="lateral" class="panel">
+      <div class="panel-arriba">
+        <img id="logo" class="logo oculto" alt=""><div id="logo-letra" class="logo-letra oculto"></div>
+        <div id="nombre-negocio" class="nombre-negocio">damecita</div>
+        <div class="iconos">
+          <button id="btn-ojo" title="Ocultar los nombres"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="2.800"/><path class="tachado" d="M4 4l16 16"/></svg></button>
+          <button id="btn-bloquear" title="Bloquear horas o cerrar días"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button>
+          <button id="btn-recargar" title="Actualizar"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.300 6.300M20 5v6h-6"/></svg></button>
+          <button id="btn-ajustes" title="Personalizar"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.500"/><circle cx="8" cy="17" r="2.500"/></svg></button>
         </div>
-        <button class="btn principal" id="btn-nueva"><span class="txt-largo">+ Nueva cita</span><span class="txt-corto">+ Cita</span></button>
-        <button class="btn" id="btn-cliente" title="Guardar un cliente sin darle cita"><span class="txt-largo">+ Nuevo cliente</span><span class="txt-corto">+ Cliente</span></button>
-        <button class="btn" id="btn-bloquear" title="Bloquear horas o cerrar días">🔒 <span class="texto-boton">Bloquear</span></button>
-        <button class="btn icono" id="btn-recargar" title="Actualizar">⟳</button>
-        <button class="btn icono" id="btn-ajustes" title="Personalizar">⚙</button>
       </div>
-    </header>
+      <div id="ahora" class="ahora"></div>
+      <div id="chat" class="chat">
+        <div class="chat-cabecera"><b>Asistente</b><button id="cerrar-chat" class="btn pequeno">Cerrar</button></div>
+        <div id="chat-mensajes" class="chat-mensajes">
+          <div class="burbuja bot">Hola, María José 😊 Pídeme lo que quieras: «¿qué tengo mañana?», «apunta a Ana el jueves a las 17:00 para axilas», «cierra el 24 por la tarde»…</div>
+        </div>
+        <div class="chat-escribir">
+          <textarea id="chat-texto" rows="1" placeholder="Pídeme lo que quieras"></textarea>
+          <button id="chat-enviar" title="Enviar"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V6M6 11.500L12 5.500l6 6"/></svg></button>
+        </div>
+      </div>
+    </aside>
 
-    <main class="cuerpo">
-      <aside id="lateral" class="lateral">
-        <div class="caja">
-          <div class="mini-cabecera">
-            <button class="btn icono pequeno" id="mini-atras">‹</button>
-            <span id="mini-titulo"></span>
-            <button class="btn icono pequeno" id="mini-adelante">›</button>
-          </div>
-          <div id="mini-mes" class="mini-mes"></div>
-        </div>
-        <div id="chat" class="caja chat">
-          <div class="chat-cabecera"><span class="punto-vivo"></span><b>Asistente</b></div>
-          <div id="chat-mensajes" class="chat-mensajes">
-            <div class="burbuja bot">Hola, María José 😊 Pídeme lo que quieras: «¿qué tengo mañana?», «apunta a Ana el jueves a las 17:00 para axilas», «cierra el 24 por la tarde»…</div>
-          </div>
-          <div class="chat-escribir">
-            <textarea id="chat-texto" rows="2" placeholder="Escribe aquí…"></textarea>
-            <button class="btn principal" id="chat-enviar">Enviar</button>
+    <!-- La hoja: el día, la semana, el mes o el resumen -->
+    <main class="hoja">
+      <header class="barra">
+        <div class="navegar">
+          <button class="flecha" id="btn-atras" title="Anterior"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.500 6l-6 6 6 6"/></svg></button>
+          <button id="titulo-periodo" class="titulo-periodo" title="Elegir otro día"></button>
+          <button class="flecha" id="btn-adelante" title="Siguiente"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.500 6l6 6-6 6"/></svg></button>
+          <button class="btn-hoy" id="btn-hoy">Hoy</button>
+          <div id="mini-caja" class="mini-caja oculto">
+            <div class="mini-cabecera"><button class="flecha" id="mini-atras"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.500 6l-6 6 6 6"/></svg></button><span id="mini-titulo"></span><button class="flecha" id="mini-adelante"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.500 6l6 6-6 6"/></svg></button></div>
+            <div id="mini-mes" class="mini-mes"></div>
+            <button class="btn" id="mini-hoy">Ir a hoy</button>
           </div>
         </div>
-      </aside>
-
-      <div id="zona" class="zona">
-        <div id="calendario" class="calendario"></div>
-        <div id="resumen" class="resumen oculto"></div>
-      </div>
+        <nav class="vistas" id="selector-vista">
+          <button data-vista="dia"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect class="re" x="4" y="4" width="16" height="16.500" rx="3"/><path d="M4 9h16M8 13.500h8M8 17h5"/></svg><span>Día</span></button><button data-vista="semana"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect class="re" x="3.500" y="4" width="17" height="16.500" rx="3"/><path d="M9.200 4v16.500M14.800 4v16.500"/></svg><span>Semana</span></button><button data-vista="mes"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect class="re" x="3.500" y="5" width="17" height="15.500" rx="3"/><path d="M3.500 10h17M8 3v3.500M16 3v3.500M8 14h.01M12 14h.01M16 14h.01M8 17.300h.01M12 17.300h.01"/></svg><span>Mes</span></button><button data-modo="resumen"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20.500h16"/><rect class="re" x="5" y="11" width="3.600" height="9.500" rx="1"/><rect class="re" x="10.200" y="4" width="3.600" height="16.500" rx="1"/><rect class="re" x="15.400" y="8" width="3.600" height="12.500" rx="1"/></svg><span>Resumen</span></button>
+        </nav>
+        <div class="acciones">
+          <button class="btn-texto" id="btn-cliente" title="Guardar un cliente sin darle cita"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle class="re" cx="10" cy="8" r="4"/><path d="M2.800 20.500c.5-4 3.300-6 7.200-6 1.500 0 2.800.3 3.900.9M18 14.500v6M15 17.500h6"/></svg><span class="txt-largo">Nuevo cliente</span><span class="txt-corto">Cliente</span></button>
+          <button class="btn-cita" id="btn-nueva"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.500 11V8a3 3 0 0 0-3-3h-11a3 3 0 0 0-3 3v9.500a3 3 0 0 0 3 3H12M3.500 10h17M8 3v3.500M16 3v3.500M18 14.500v6M15 17.500h6"/></svg><span class="txt-largo">Dar cita</span><span class="txt-corto">Cita</span></button>
+        </div>
+      </header>
+      <div id="calendario" class="calendario"></div>
+      <div id="resumen" class="resumen oculto"></div>
     </main>
     <div id="cargando" class="cargando oculto">Cargando…</div>
   </section>
@@ -101,8 +97,8 @@
   </div>
   <div id="aviso" class="aviso oculto"></div>
 
-  <script src="movil.js?v=a30c5e93a2"></script>
-  <script src="app.js?v=a30c5e93a2"></script>
-  <script src="web.js?v=a30c5e93a2"></script>
+  <script src="movil.js?v=005899ad8a"></script>
+  <script src="app.js?v=005899ad8a"></script>
+  <script src="web.js?v=005899ad8a"></script>
 </body>
 </html>
