@@ -281,3 +281,9 @@ body.ver-chat .chat-mensajes { display: flex; flex: 1; min-height: 0; overflow-y
   .entrar-clave { flex: 0 0 auto; margin: 0; width: 100%; padding: 30px 24px; padding-bottom: max(28px, env(safe-area-inset-bottom)); } .entrar-clave h1 { font-size: 2.3em; margin-bottom: 22px; } }
 @media (max-width: 820px) and (max-height: 560px) { .lema { display: none; } .entrar-marca { flex: 0 0 auto; padding-bottom: 20px; } }
 .marca-pie { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 16px 0 0; font: 600 1.15em/1 "Outfit", sans-serif; letter-spacing: -.035em; color: #1a1b1a; } .marca-pie b { font-weight: 600; color: #5f7a62; } .marca-pie img { width: 20px; height: 20px; }
+
+/* 1.1.1: ficha con X y huecos que se parten */
+.fondo-modal { cursor: pointer; } .modal { cursor: auto; } .hueco i { font-style: normal; }
+.cab-ficha { position: sticky; top: -24px; z-index: 2; display: flex; align-items: center; gap: 8px; margin: -24px -26px 6px; padding: 16px 26px 10px 14px; background: var(--hoja); } .modal .cab-ficha h2 { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.cerrar-x { flex: 0 0 44px; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; } .cerrar-x:hover { background: var(--principal-suave); } .cerrar-x .ico { width: 24px; height: 24px; }
+.datos { display: block; } .dato { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 12px; padding: 5px 0; }
