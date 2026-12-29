@@ -191,6 +191,16 @@ body.ver-chat .chat-mensajes { display: flex; flex: 1; min-height: 0; overflow-y
 .busca { position: relative; } .busca-lista { position: absolute; left: 0; right: 0; top: calc(100% + 2px); z-index: 5; max-height: 260px; overflow-y: auto; background: var(--blanco); border: 1px solid #d3d3c5; border-radius: 8px; box-shadow: 0 12px 30px rgba(35, 45, 35, .18); } .busca > .fila + .busca-lista { top: calc(100% - 11px); }
 .busca-lista .grupo { padding: 9px 12px 3px; font-size: .9em; color: var(--suave); } .busca-lista .op { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 9px 12px; cursor: pointer; } .busca-lista .op small { font-size: .92em; color: var(--suave); white-space: nowrap; } .busca-lista .op:hover, .busca-lista .op.activa { background: var(--principal-suave); }
 #f-tel-nota { margin: 4px 0 0; }
+/* Servicio personalizado */
+.perso { margin-top: 10px; padding: 12px; border: 1px solid var(--linea); border-radius: 10px; background: var(--hoja); }
+.perso-t { margin: 0 0 7px; color: var(--suave); font-size: .93em; } .zonas + .perso-t { margin-top: 12px; }
+.zonas { display: flex; flex-wrap: wrap; gap: 7px; }
+.zona { display: inline-flex; align-items: baseline; gap: 7px; min-height: 36px; padding: 7px 13px; border: 1px solid #d3d3c5; border-radius: 18px; background: var(--blanco); font-weight: 600; } .zona small { font-size: .85em; font-weight: 500; color: var(--suave); }
+.zona:hover { background: var(--principal-suave); } .zona[aria-pressed=true] { background: var(--principal); border-color: var(--principal); color: #fff; } .zona[aria-pressed=true] small { color: inherit; }
+.perso-otra { display: flex; gap: 8px; margin-top: 12px; } .perso-otra input { flex: 1; min-width: 0; }
+.perso-pie { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--linea); } .perso-pie b { min-width: 4.6em; text-align: center; font-size: 1.15em; } .perso-pie .btn { min-width: 38px; min-height: 36px; } .perso-pie small { flex-basis: 100%; color: var(--suave); } .perso-pie #perso-listo { margin-left: auto; }
+.perso.plegado > :not(.perso-pie) { display: none; } .perso.plegado .perso-pie { margin: 0; padding: 0; border: 0; }
+@media (max-width: 700px) { .perso-pie b { flex: 1 1 4.6em; } .perso-pie small { flex: 1 1 55%; order: 2; } .perso-pie #perso-listo { order: 3; } }
 
 /* Avisos y carga */
 .aviso { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: var(--texto); color: #fff; padding: 12px 20px; border-radius: 10px; z-index: 60; box-shadow: 0 10px 30px rgba(30, 38, 30, .25); max-width: 70vw; } .aviso.bien { background: var(--ok); } .aviso.mal { background: var(--peligro); }
