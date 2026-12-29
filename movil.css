@@ -105,3 +105,9 @@ input, textarea, select { font-size: 16px !important; } /* evita que el móvil h
 @media (max-width: 560px) and (max-height: 700px) { .mes .celda { padding: 3px 0 0; gap: 2px 3px; } .mes .num { font-size: 1.15em; line-height: 1.05; } .mes .pastilla, .mes .pastilla::before { width: 7px; height: 7px; } }
 @media (max-width: 385px) { .modal input[type=date] { padding-left: 8px; padding-right: 6px; } .hoja { padding: 8px 8px 0; } .hueco { padding: 0 6px; font-size: .92em; } .evento { padding-left: 23px; } .evento .ti { left: 4px; } .evento b, .evento .que { font-size: .92em; } .modal { padding: 20px 14px; } .cab-ficha { margin: -20px -14px 4px; } .dato { grid-template-columns: 76px minmax(0, 1fr); } }
 @media (max-width: 820px) and (max-height: 620px) { .cabeza { min-height: 72px; } .ahora .figura { height: 72px; width: 34px; } .quien { font-size: 2.3em; } .ahora > .cabeza + .tiempo { margin-top: 4px; } .panel { padding-bottom: 8px; } }
+/* 1.1.2: en iPhone el campo del día se salía por encima de la hora; todos los campos, misma altura. Arriba, el color del estilo. */
+@media (max-width: 820px) {
+  html, body { background: var(--panel); } .hoja { background: var(--hoja); }
+  .modal input:not([type=checkbox]):not([type=color]), .modal select { height: 46px; min-width: 0; max-width: 100%; margin: 0; line-height: 1.2; }
+  .modal input[type=date], .modal input[type=time] { -webkit-appearance: none; appearance: none; display: block; text-align: left; } .modal input::-webkit-date-and-time-value { text-align: left; margin: 0; min-height: 1.2em; }
+}
